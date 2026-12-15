@@ -1,0 +1,36 @@
+[package]
+name = "oxide-deck"
+version = "2.2.0"
+description = "Oxide Deck — YouTube Video, Playlist & Audio Studio Downloader"
+authors = ["Oxide Studio"]
+edition = "2021"
+
+[lib]
+name = "oxide_deck_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "io-util", "net", "sync", "time", "fs", "rt-multi-thread", "macros"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls"] }
+regex = "1"
+url = "2"
+thiserror = "2"
+dirs = "6"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

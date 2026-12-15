@@ -1,0 +1,20 @@
+node_modules/
+dist/
+src-tauri/target/
+*.log
+.DS_Store
+Thumbs.db
+
+# Compiled binaries and release artifacts
+*.exe
+*.msi
+*.nsis
+release/
+.oxide_tmp/
+
+# Local Cargo path override & user cookies/secrets
+src-tauri/.cargo/config.toml
+*cookies*.txt
+*.key
+.env
+.env.*
